@@ -1,10 +1,20 @@
 pluginManagement {
     repositories {
         gradlePluginPortal()
-        maven { url = 'https://maven.minecraftforge.net/' }
-        maven { url = 'https://maven.parchmentmc.org' }
-        maven { url = 'https://repo.spongepowered.org/repository/maven-public/' }
+        maven {
+            name = 'MinecraftForge'
+            url = 'https://maven.minecraftforge.net/'
+        }
+        maven {
+            name = 'Fabric'
+            url = 'https://maven.fabricmc.net/'
+        }
     }
 }
 
 rootProject.name = 'ftb-teams-offline-fix'
+
+// Subprojects for MC 1.20.1
+include 'common'   // Shared Mixin code
+include 'forge'    // Forge-specific
+include 'fabric'   // Fabric-specific

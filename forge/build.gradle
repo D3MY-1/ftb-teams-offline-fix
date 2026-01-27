@@ -75,6 +75,10 @@ dependencies {
     annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
 }
 
+// Include common source (shared Mixin code)
+sourceSets.main.java.srcDirs += '../common/src/main/java'
+
+
 jar {
     manifest {
         attributes([

@@ -1,0 +1,30 @@
+{
+    "schemaVersion": 1,
+    "id": "${mod_id}",
+    "version": "${version}",
+    "name": "FTB Teams Offline Fix",
+    "description": "Fixes FTB Teams to work correctly on offline mode servers by implementing username-based player lookup fallback.",
+    "authors": [
+        "d3my"
+    ],
+    "contact": {
+        "homepage": "https://github.com/D3MY-1/ftb-teams-offline-fix",
+        "sources": "https://github.com/D3MY-1/ftb-teams-offline-fix"
+    },
+    "license": "MIT",
+    "environment": "*",
+    "entrypoints": {
+        "main": [
+            "dev.d3my.ftbteamsofflinefix.FTBTeamsOfflineFix"
+        ]
+    },
+    "mixins": [
+        "ftbteamsofflinefix.mixins.json"
+    ],
+    "depends": {
+        "fabricloader": ">=0.15.0",
+        "minecraft": "~1.20.1",
+        "java": ">=17",
+        "ftbteams": "*"
+    }
+}

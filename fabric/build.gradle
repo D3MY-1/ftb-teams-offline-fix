@@ -1,0 +1,56 @@
+plugins {
+    id 'fabric-loom' version '1.6-SNAPSHOT'
+    id 'maven-publish'
+}
+
+version = "${project.mod_version}+fabric"
+group = project.maven_group
+archivesBaseName = "${project.archives_base_name}-fabric"
+
+repositories {
+    mavenCentral()
+    maven { url = 'https://www.cursemaven.com' }
+    maven { url = 'https://maven.fabricmc.net/' }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    mappings loom.officialMojangMappings()
+    modImplementation "net.fabricmc:fabric-loader:${project.fabric_loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+    
+    // CurseMaven: FTB Teams Fabric 2001.3.1 - Project ID: 438497, File ID: 6130783
+    modCompileOnly "curse.maven:ftb-teams-fabric-438497:6130783"
+    
+    // Mixin
+    include(modImplementation("io.github.llamalad7:mixinextras-fabric:0.3.5"))
+}
+
+// Include common source (shared Mixin code)
+sourceSets.main.java.srcDirs += '../common/src/main/java'
+
+processResources {
+    inputs.property "version", project.version
+    inputs.property "mod_id", project.mod_id
+    
+    filesMatching("fabric.mod.json") {
+        expand "version": project.version,
+               "mod_id": project.mod_id
+    }
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(17)
+    withSourcesJar()
+}
+
+jar {
+    from("LICENSE") {
+        rename { "${it}_${project.archives_base_name}" }
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 17
+}
