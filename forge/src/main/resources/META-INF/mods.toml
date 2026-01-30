@@ -1,5 +1,5 @@
 modLoader="javafml"
-loaderVersion="[47,)"
+loaderVersion="*"
 license="MIT"
 
 [[mods]]
@@ -15,20 +15,20 @@ This mod uses Mixins to add username-based player lookup fallback for offline se
 [[dependencies.ftbteamsofflinefix]]
     modId="forge"
     mandatory=true
-    versionRange="[47,)"
+    versionRange="*"
     ordering="NONE"
     side="BOTH"
 
 [[dependencies.ftbteamsofflinefix]]
     modId="minecraft"
     mandatory=true
-    versionRange="[1.20.1,1.21)"
+    versionRange="*"
     ordering="NONE"
     side="BOTH"
 
 [[dependencies.ftbteamsofflinefix]]
     modId="ftbteams"
     mandatory=true
-    versionRange="[2001.3.0,)"
+    versionRange="*"
     ordering="AFTER"
     side="BOTH"

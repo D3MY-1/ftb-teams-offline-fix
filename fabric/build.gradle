@@ -3,9 +3,9 @@ plugins {
     id 'maven-publish'
 }
 
-version = "${project.mod_version}+fabric"
+version = project.mod_version
 group = project.maven_group
-archivesBaseName = "${project.archives_base_name}-fabric"
+archivesBaseName = project.archives_base_name
 
 repositories {
     mavenCentral()
@@ -41,7 +41,6 @@ processResources {
 
 java {
     toolchain.languageVersion = JavaLanguageVersion.of(17)
-    withSourcesJar()
 }
 
 jar {

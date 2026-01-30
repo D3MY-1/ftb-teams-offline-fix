@@ -59,8 +59,6 @@ repositories {
 dependencies {
     minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
     
-    // Test CurseMaven - FTB Teams Project ID: 404468
-    // Using a recent file ID (this is a guess, may need adjustment)
     // CurseMaven: FTB Teams Forge 2001.3.1 - Project ID: 404468, File ID: 7499810
     compileOnly fg.deobf("curse.maven:ftb-teams-forge-404468:7499810")
 

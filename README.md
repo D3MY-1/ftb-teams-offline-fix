@@ -1,54 +1,67 @@
 # FTB Teams Offline Fix
 
-A Forge mod that patches FTB Teams to work correctly on offline mode Minecraft servers.
+A Minecraft mod that patches FTB Teams to work correctly on offline mode servers. Supports both **Forge** and **Fabric** loaders.
 
 ## Problem
 
-By design, FTB Teams does not function on offline mode servers because it relies on player UUIDs for identification. On offline servers, player UUIDs can be null or different, causing the mod to fail with an error message like:
+FTB Teams fails on offline mode servers because of UUID mismatches. On offline servers, players have different UUIDs than their online account UUIDs. When FTB Teams tries to look up the local player using their login UUID, it fails to find them in the known players list (which uses server-assigned UUIDs), causing this error shown on the client:
 
 ```
-Local player id <uuid> was not found in the known players list! FTB Teams will not be able to function correctly!
+Team data has not been received from the server!
+FTB Teams will not function correctly.
+Check server log for errors, and ensure your server is in online mode.
 ```
+
+This breaks FTB Teams functionality and any mods that depend on it (like FTB Quests).
 
 ## Solution
 
-This mod uses Mixins to patch the `ClientTeamManagerImpl.initSelfDetails()` method in FTB Teams. The patch adds a fallback mechanism:
+This mod uses Mixins to patch the client-side `ClientTeamManagerImpl.initSelfDetails()` method. The patch implements a dual-fallback lookup mechanism:
 
-1. **Online Mode**: Uses UUID-based player lookup (original behavior)
-2. **Offline Mode**: Falls back to username-based player lookup when UUID is null
+1. **First attempt**: UUID-based lookup (standard online mode behavior)
+2. **Fallback**: If UUID lookup fails (offline mode, UUID mismatch, or null UUID), falls back to username-based lookup
+
+This allows FTB Teams to correctly identify players on offline servers by matching their username instead of relying solely on UUID matching.
 
 ## Installation
 
-1. Build the mod using `./gradlew build`
-2. The output JAR will be in `build/libs/`
-3. Place the JAR in your Minecraft `mods/` folder **on both client and server** alongside FTB Teams
 
-**Important**: Since FTB Teams manages team data on the server, you must install this mod on **both the client and the server** for it to work properly with mods like FTB Quests that depend on team data.
+This is a client-side mod. You only need to install it on the client, not on the server.
 
-## Requirements
+1. Download the appropriate JAR file for your mod loader from the releases:
+   - Forge: `ftb-teams-offline-fix-<version>-forge.jar`
+   - Fabric: `ftb-teams-offline-fix-<version>-fabric.jar`
+2. Place the JAR in your Minecraft **client** `mods/` folder alongside FTB Teams
 
-- Minecraft 1.20.1
-- Forge 47.0.1 or higher
-- FTB Teams 2001.3.0 or higher
+
 
 ## Building
 
+This project uses a multi-project Gradle setup with separate builds for each mod loader:
+
 ```bash
+# Build all loaders
 ./gradlew build
+
+# Build Forge only
+./gradlew :forge:build
+
+# Build Fabric only
+./gradlew :fabric:build
 ```
 
-## Technical Details
+The output JARs will be in:
+- Forge: `forge/build/libs/ftb-teams-offline-fix-<version>-forge.jar`
+- Fabric: `fabric/build/libs/ftb-teams-offline-fix-<version>-fabric.jar`
 
-The mod injects into the `initSelfDetails` method of `ClientTeamManagerImpl` and:
-- Checks if the player UUID is not null (online mode)
-- If null, searches the known players list by username instead
-- Provides appropriate logging for both modes
+## Project Structure
+
+- **common/**: Shared Mixin code targeting `ClientTeamManagerImpl`
+- **forge/**: Forge-specific loader implementation
+- **fabric/**: Fabric-specific loader implementation
+
+The Mixin is registered as a client-side mixin in both loaders.
 
 ## License
 
 MIT
-
-## Credits
-
-- Original FTB Teams by FTB Team
-- Offline fix implementation by d3my
